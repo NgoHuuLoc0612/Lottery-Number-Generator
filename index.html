@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottery Number Generator</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-dice"></i>
+                <h1>Lottery Generator</h1>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Lottery Type Selection -->
+            <section class="lottery-selection">
+                <h2><i class="fas fa-ticket-alt"></i> Select Lottery Type</h2>
+                <div class="lottery-grid">
+                    <button class="lottery-btn" data-type="powerball">
+                        <i class="fas fa-star"></i>
+                        <span>Powerball</span>
+                        <small>5/69 + 1/26</small>
+                    </button>
+                    <button class="lottery-btn" data-type="megamillions">
+                        <i class="fas fa-gem"></i>
+                        <span>Mega Millions</span>
+                        <small>5/70 + 1/25</small>
+                    </button>
+                    <button class="lottery-btn" data-type="euromillions">
+                        <i class="fas fa-globe-europe"></i>
+                        <span>EuroMillions</span>
+                        <small>5/50 + 2/12</small>
+                    </button>
+                    <button class="lottery-btn" data-type="eurojackpot">
+                        <i class="fas fa-trophy"></i>
+                        <span>EuroJackpot</span>
+                        <small>5/50 + 2/12</small>
+                    </button>
+                    <button class="lottery-btn" data-type="lotto649">
+                        <i class="fas fa-coins"></i>
+                        <span>Lotto 6/49</span>
+                        <small>6/49</small>
+                    </button>
+                    <button class="lottery-btn" data-type="custom">
+                        <i class="fas fa-cog"></i>
+                        <span>Custom</span>
+                        <small>Your rules</small>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Custom Configuration (hidden by default) -->
+            <section class="custom-config" id="customConfig" style="display: none;">
+                <h3><i class="fas fa-sliders-h"></i> Custom Configuration</h3>
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label>Main Numbers Count:</label>
+                        <input type="number" id="mainCount" min="1" max="10" value="6">
+                    </div>
+                    <div class="input-group">
+                        <label>Main Pool Size:</label>
+                        <input type="number" id="mainPool" min="10" max="100" value="49">
+                    </div>
+                    <div class="input-group">
+                        <label>Bonus Numbers Count:</label>
+                        <input type="number" id="bonusCount" min="0" max="5" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Bonus Pool Size:</label>
+                        <input type="number" id="bonusPool" min="0" max="50" value="0">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Method Selection -->
+            <section class="method-selection">
+                <h2><i class="fas fa-random"></i> Generation Method</h2>
+                <div class="method-tabs">
+                    <button class="method-tab active" data-method="crypto">
+                        <i class="fas fa-lock"></i>
+                        <span>Cryptographic RNG</span>
+                    </button>
+                    <button class="method-tab" data-method="quantum">
+                        <i class="fas fa-atom"></i>
+                        <span>Quantum Simulation</span>
+                    </button>
+                    <button class="method-tab" data-method="physical">
+                        <i class="fas fa-basketball-ball"></i>
+                        <span>Physical Ball Simulation</span>
+                    </button>
+                    <button class="method-tab" data-method="statistical">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Statistical Analysis</span>
+                    </button>
+                    <button class="method-tab" data-method="hot-cold">
+                        <i class="fas fa-temperature-high"></i>
+                        <span>Hot/Cold Numbers</span>
+                    </button>
+                </div>
+
+                <!-- Method Details -->
+                <div class="method-details">
+                    <div class="method-info active" id="crypto-info">
+                        <p><strong>Cryptographic RNG:</strong> Uses Web Crypto API for secure random generation with true entropy.</p>
+                    </div>
+                    <div class="method-info" id="quantum-info">
+                        <p><strong>Quantum Simulation:</strong> Simulates quantum superposition and measurement collapse for random selection.</p>
+                    </div>
+                    <div class="method-info" id="physical-info">
+                        <p><strong>Physical Ball Simulation:</strong> Simulates real lottery machines with ball physics, air turbulence, and atmospheric conditions.</p>
+                        <div class="physics-controls">
+                            <label>Air Turbulence: <span id="turbulenceValue">50</span>%</label>
+                            <input type="range" id="turbulence" min="0" max="100" value="50">
+                            <label>Atmospheric Pressure: <span id="pressureValue">1013</span> hPa</label>
+                            <input type="range" id="pressure" min="980" max="1050" value="1013">
+                            <label>Ball Weight Variation: <span id="weightValue">5</span>%</label>
+                            <input type="range" id="weight" min="0" max="20" value="5">
+                        </div>
+                    </div>
+                    <div class="method-info" id="statistical-info">
+                        <p><strong>Statistical Analysis:</strong> Uses historical data patterns and frequency analysis.</p>
+                    </div>
+                    <div class="method-info" id="hot-cold-info">
+                        <p><strong>Hot/Cold Numbers:</strong> Analyzes most and least frequently drawn numbers.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Options -->
+            <section class="generation-options">
+                <h2><i class="fas fa-tools"></i> Options</h2>
+                <div class="options-grid">
+                    <div class="option-item">
+                        <label>Number of Tickets:</label>
+                        <input type="number" id="ticketCount" min="1" max="20" value="1">
+                    </div>
+                    <div class="option-item">
+                        <label>
+                            <input type="checkbox" id="quickPick">
+                            Quick Pick Mode
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <label>
+                            <input type="checkbox" id="showAnimation">
+                            Show Animation
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <label>
+                            <input type="checkbox" id="avoidRepeats">
+                            Avoid Recent Patterns
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <div class="generate-section">
+                <button class="generate-btn" id="generateBtn">
+                    <i class="fas fa-magic"></i>
+                    Generate Numbers
+                </button>
+            </div>
+
+            <!-- Physical Simulation Visualization -->
+            <div class="simulation-container" id="simulationContainer" style="display: none;">
+                <canvas id="ballCanvas"></canvas>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2><i class="fas fa-list-ol"></i> Generated Numbers</h2>
+                <div id="resultsContainer"></div>
+                
+                <div class="results-actions">
+                    <button class="action-btn" id="saveBtn">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="action-btn" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button class="action-btn" id="printBtn">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="action-btn" id="historyBtn">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="statistics-section">
+                <h2><i class="fas fa-chart-pie"></i> Statistics & Analysis</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Most Frequent</h3>
+                        <canvas id="frequencyChart"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hot Numbers</h3>
+                        <div id="hotNumbers"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Cold Numbers</h3>
+                        <div id="coldNumbers"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Distribution</h3>
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Modal -->
+            <div class="modal" id="historyModal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2><i class="fas fa-history"></i> Generation History</h2>
+                    <div id="historyList"></div>
+                    <button class="clear-history-btn" id="clearHistoryBtn">
+                        <i class="fas fa-trash"></i> Clear All History
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Lottery Generator | For Entertainment Purposes Only</p>
+            <p><small>Remember: Lottery is a game of chance. Play responsibly.</small></p>
+        </footer>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="config.js"></script>
+    <script src="rng-engines.js"></script>
+    <script src="physics-simulator.js"></script>
+    <script src="statistics.js"></script>
+    <script src="storage.js"></script>
+    <script src="ui-controller.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
